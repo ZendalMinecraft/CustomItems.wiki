@@ -56,7 +56,7 @@ CustomFactory with `Guice`:
       
         @Override
         public AbstractCustomItemStack build(CustomItemStackManager customItemStackManager, ItemStack itemStack) {
-            var itemClazz = customItemStackManager.getCustomItemStackClass(itemStack); //Get class of ItemStack
+            var itemClazz = customItemStackManager.getCustomItemStackClass(itemStack); //Get CustomItemStack class of ItemStack
 
             var constructor = itemClazz.getDeclaredConstructors()[0];
             var constructorParameters = constructor.getParameters();
@@ -68,7 +68,7 @@ CustomFactory with `Guice`:
             for (int i = 1; i < constructorParameters.length; i++) {
                 parameters[i] = injector.getInstance(constructorParameters[i].getType());
             }
-
+            // Handle exception's
             return (AbstractCustomItemStack) constructor.newInstance(parameters);
         }
     })
