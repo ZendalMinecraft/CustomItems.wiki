@@ -49,28 +49,29 @@ Well done, now your Item will be creating automatically with your dependency!
 
 CustomFactory with `Guice`:
 
+> Non production code...
 
 ```java
     new CustomItemStackFactory() {
-                # 
-                @Override
-                public AbstractCustomItemStack build(CustomItemStackManager customItemStackManager, ItemStack itemStack) {
-                    var itemClazz = customItemStackManager.getCustomItemStackClass(itemStack); //Get class of ItemStack
+      
+        @Override
+        public AbstractCustomItemStack build(CustomItemStackManager customItemStackManager, ItemStack itemStack) {
+            var itemClazz = customItemStackManager.getCustomItemStackClass(itemStack); //Get class of ItemStack
 
-                    var constructor = itemClazz.getDeclaredConstructors()[0];
-                    var constructorParameters = constructor.getParameters();
+            var constructor = itemClazz.getDeclaredConstructors()[0];
+            var constructorParameters = constructor.getParameters();
 
-                    var parameters = new Object[constructorParameters.length];
+            var parameters = new Object[constructorParameters.length];
 
-                    parameters[0] = itemStack;
+            parameters[0] = itemStack;
 
-                    for (int i = 1; i < constructorParameters.length; i++) {
-                        parameters[i] = injector.getInstance(constructorParameters[i].getType());
-                    }
+            for (int i = 1; i < constructorParameters.length; i++) {
+                parameters[i] = injector.getInstance(constructorParameters[i].getType());
+            }
 
-                    return (AbstractCustomItemStack) constructor.newInstance(parameters);
-                }
-            })
+            return (AbstractCustomItemStack) constructor.newInstance(parameters);
+        }
+    })
 ```
 
 
