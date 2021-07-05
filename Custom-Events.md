@@ -54,3 +54,8 @@ public void onPickup(PlayerInteractWithCustomItemStackEvent event) {
     //TODO process
 }
 ``` 
+
+
+## Need more?
+
+Just request that in [issues](https://github.com/ZendalMinecraft/CustomItems/issues)
